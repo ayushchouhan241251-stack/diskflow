@@ -1,0 +1,18 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+@layer base { body { @apply bg-slate-50 text-slate-800 dark:bg-navy-950 dark:text-slate-200 antialiased; font-family: ui-sans-serif, system-ui, "Segoe UI", sans-serif; } }
+@layer components {
+  .card { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-white/10 dark:bg-navy-800/80; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-3 py-2 text-sm font-medium text-white transition hover:bg-indigo-500 disabled:opacity-40; }
+  .btn-ghost { @apply bg-transparent text-slate-700 ring-1 ring-slate-300 hover:bg-slate-100 dark:text-slate-200 dark:ring-white/15 dark:hover:bg-white/10; }
+  .btn-danger { @apply bg-rose-600 hover:bg-rose-500; }
+  .input { @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-cyan-400 dark:border-white/15 dark:bg-navy-900; }
+  .h1 { @apply text-2xl font-semibold tracking-tight; }
+}
+.blk { transition: background-color .35s, transform .2s, border-color .35s; }
+.flash { animation: flash .9s ease-out; }
+@keyframes flash { 0% { transform: scale(1.5); box-shadow: 0 0 0 4px rgba(34,211,238,.8); } 100% { transform: scale(1); box-shadow: 0 0 0 0 transparent; } }
+.ghost { animation: ghost 1.6s forwards; }
+@keyframes ghost { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-14px); } }
+.page { animation: pg .3s ease-out; }
+@keyframes pg { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .flash, .ghost, .page { animation: none; } }
